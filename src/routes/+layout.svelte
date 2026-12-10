@@ -1,13 +1,14 @@
-<script>
-	import "../app.css";
+<script lang="ts">
+	import '../app.css';
+	import { onMount } from 'svelte';
+	import { getInstance } from '#lib/instance.ts';
 
-	import { onMount } from "svelte";
-	import { getInstance } from '$lib/instance.ts';
+	let { children } = $props();
 
-	let name = "Highsec Buyback";
+	let name = $state('Highsec Buyback');
 	onMount(() => {
 		if (getInstance() === 'lowsec') {
-			name = "Lowsec Buyback";
+			name = 'Lowsec Buyback';
 		}
 	});
 </script>
@@ -16,4 +17,4 @@
 	<title>{name}</title>
 </svelte:head>
 
-<slot />
+{@render children()}

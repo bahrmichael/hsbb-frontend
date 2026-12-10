@@ -1,3 +1,33 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@plugin 'daisyui' {
+	themes: dark --default --prefersdark;
+}
+@plugin 'daisyui/theme' {
+	name: 'customLight';
+	default: false;
+	color-scheme: light;
+	--color-base-100: oklch(100% 0 0);
+	--color-base-200: #cfd0d4;
+	--color-base-300: oklch(92% 0 0);
+	--color-base-content: #121827;
+	--color-primary: oklch(45% 0.24 277);
+	--color-primary-content: oklch(93% 0.034 272);
+	--color-secondary: oklch(65% 0.241 354);
+	--color-secondary-content: oklch(94% 0.028 342);
+	--color-accent: oklch(77% 0.152 181);
+	--color-accent-content: #d1d2d6;
+	--color-neutral: #e6e6e6;
+	--color-neutral-content: oklch(14% 0.005 285);
+	--color-info: oklch(74% 0.16 232);
+	--color-info-content: oklch(29% 0.066 243);
+	--color-success: oklch(76% 0.177 163);
+	--color-success-content: oklch(37% 0.077 169);
+	--color-warning: oklch(82% 0.189 84);
+	--color-warning-content: oklch(41% 0.112 46);
+	--color-error: oklch(71% 0.194 13);
+	--color-error-content: oklch(27% 0.105 12);
+}
+
+@utility container {
+	margin-inline: auto;
+}
